@@ -19,7 +19,6 @@
 <link rel="stylesheet" href="hero.css?v=3">
 <script src="hero.js?v=3" defer></script>
 <script src="viz.js?v=1" defer></script>
-<style>/* footer glyph band (footer-band.js) */ .word-band{color:var(--link);position:relative;width:100%;margin:32px 0 0;height:clamp(120px,16vw,220px)} .word-canvas{position:absolute;inset:0;width:100%;height:100%;display:none} .word-band.live .word-canvas{display:block}</style>
 </head>
 <body>
 
@@ -35,7 +34,6 @@
 
 <main id="top">
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true" inert><span class="fl lv " style="left:4%;top:14%;--k:0.18;--r:-6deg;--o:0.9;--t:7s">observed</span><span class="fl lv" style="right:4%;top:12%;--k:0.35;--r:4deg;--o:0.9;--t:9s">machine-checked</span><span class="fl n x" style="left:8%;top:34%;--k:0.5;--r:3deg;--o:0.85;--t:8s">A399346</span><span class="fl n  x" style="right:4%;top:32%;--k:0.22;--r:-4deg;--o:0.85;--t:6s">n = 181</span><span class="fl lv x" style="left:3%;top:58%;--k:0.3;--r:5deg;--o:0.7;--t:10s">written</span><span class="fl n x" style="right:5%;top:56%;--k:0.5;--r:-3deg;--o:0.8;--t:7s">BB(4) = 107</span><span class="fl lv " style="left:10%;top:78%;--k:0.2;--r:-5deg;--o:0.7;--t:9s">literature</span><span class="fl n" style="right:6%;top:80%;--k:0.35;--r:6deg;--o:0.8;--t:8s">2<sup>34</sup> states</span><span class="fl n x" style="left:40%;top:7%;--k:0.15;--r:-2deg;--o:0.55;--t:11s">64,068,865,333,248</span><span class="fl n x" style="right:30%;top:90%;--k:0.45;--r:3deg;--o:0.7;--t:7s">Lean &#10003;</span></div>
   <div class="wrap center hero-copy">
     <p class="label">Open lab &middot; MIT license</p>
     <h1 class="display">Prove it</h1>
@@ -47,23 +45,6 @@
     </div>
     <div class="nwall" id="nwall" aria-live="off"></div>
   </div>
-</section>
-
-<section class="band" id="name">
-  <div class="art band-art" style="--img: url(art/band.png)" aria-hidden="true"></div>
-  <h2 class="display">A thought, checked</h2>
-  <article class="frow">
-    <div><p class="label">The name</p><h3>Noesis is the thinking. Noema is the thought.</h3><p>Husserl split every act of thought in two: the thinking itself, and the thing as it is thought. This lab does the thinking in public. What survives the checks is the noema.</p></div>
-    <div class="art" style="--img: url(art/face.png)" aria-hidden="true"></div>
-  </article>
-  <article class="frow flip">
-    <div class="art" style="--img: url(art/solid.png)" aria-hidden="true"></div>
-    <div><p class="label">Reproduce first</p><h3>Earn trust before chasing anything new</h3><p>Every field starts by matching a result someone already published. A match counts as a win, and it becomes a test.</p></div>
-  </article>
-  <article class="frow">
-    <div><p class="label">The ledger</p><h3>Every claim, its check and its source</h3><p>One row per result. Observed, written and machine-checked stay apart, and a finite check never becomes a universal claim.</p></div>
-    <div class="art" style="--img: url(art/square.png)" aria-hidden="true"></div>
-  </article>
 </section>
 
 <section class="sec" id="fields">
@@ -104,21 +85,8 @@
       <article><div class="art" style="--img: url(art/hourglass.png)" aria-hidden="true"></div><p class="label">Four</p><h3>Write it in the ledger</h3><p>Claim, check and source in one row, so no page can say more than the ledger holds.</p></article>
     </div>
   </div>
-  <div class="stage">
-    <div class="art" style="--img: url(art/band.png)" aria-hidden="true"></div>
-    <figure class="term" aria-label="Two real runs from the lab">
-      <div class="term-top"><i></i><i></i><i></i><span>Terminal &mdash; zsh</span></div>
-<pre><span class="dim">$</span> python3 physics/ising.py
-L=4  2^16 states  C peak at T=2.439 (Onsager 2.269)  Kaufman err 1.8e-16  0.0s
-L=6  2^36 states  C peak at T=2.390 (Onsager 2.269)  Kaufman err 2.5e-16  0.01s
-L=8  2^64 states  C peak at T=2.362 (Onsager 2.269)  Kaufman err 1.4e-16  1.22s
-<span class="dim">$</span> python3 cs/busy.py 3
-{"states": 3, "cap": 200, "max_steps": 21, "max_ones": 6, <span class="dim">...</span> "holdouts_at_cap": 0}</pre>
-    </figure>
-  </div>
 </section>
 
-<section class="faq" id="faq"><style>.faq{max-width:720px;margin:0 auto;padding:64px 20px}.faq h2{font-size:28px;line-height:1.2;font-weight:600;margin:0 0 20px}.faq details{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:16px 0}.faq details:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";opacity:.6}.faq details[open] summary::after{content:"\2212"}.faq p{margin:12px 0 0;opacity:.75;line-height:1.5}</style><h2>FAQ</h2><details><summary>What is Noema?</summary><p>A small lab for every STEM field. Each lane asks an exact question with fixed bounds.</p></details><details><summary>How are claims treated?</summary><p>Checks are built so they can fail, and claims stay as small as the evidence.</p></details><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Noema?", "acceptedAnswer": {"@type": "Answer", "text": "A small lab for every STEM field. Each lane asks an exact question with fixed bounds."}}, {"@type": "Question", "name": "How are claims treated?", "acceptedAnswer": {"@type": "Answer", "text": "Checks are built so they can fail, and claims stay as small as the evidence."}}]}</script></section>
 </main>
 
 <footer class="foot">
@@ -130,23 +98,7 @@ L=8  2^64 states  C peak at T=2.362 (Onsager 2.269)  Kaufman err 1.4e-16  1.22s
       <div><p class="label">More</p><a href="mailto:info@jaybulb.com?subject=Noema">Feedback</a><a href="https://jaybulb.com">More projects</a><a href="#top">Back to top</a></div>
     </nav>
   </div>
-  <div class="glyphs" aria-hidden="true">
-    <svg width="0" height="0" style="position:absolute"><defs>
-      <symbol id="g-square" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M10 10h80v80H10z M16 16v15h15V16z M35 16v15h14V16z M53 16v15h14V16z M71 16v15h13V16z M16 35v14h15V35z M35 35v14h14V35z M53 35v14h14V35z M71 35v14h13V35z M16 53v14h15V53z M35 53v14h14V53z M53 53v14h14V53z M71 53v14h13V53z M16 71v13h15V71z M35 71v13h14V71z M53 71v13h14V71z M71 71v13h13V71z"/></symbol>
-      <symbol id="g-solid" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M30 8 L74 14 L94 46 L72 90 L26 86 L6 52 Z M32 16 L12 50 L28 80 L50 56 Z M54 56 L30 82 L70 84 L88 46 Z"/></symbol>
-      <symbol id="g-hourglass" viewBox="0 0 100 100"><path d="M18 6h64v8h-4c0 18-12 26-20 36 8 10 20 18 20 36h4v8H18v-8h4c0-18 12-26 20-36-8-10-20-18-20-36h-4z M32 14c2 12 10 20 18 28 8-8 16-16 18-28z"/></symbol>
-      <symbol id="g-compass" viewBox="0 0 100 100"><path d="M46 4h8v10a10 10 0 1 1-8 0z M44 30l6 4-26 62-8-3z M56 30l-6 4 26 62 8-3z M30 64h40v6H30z"/></symbol>
-      <symbol id="g-scales" viewBox="0 0 100 100"><path d="M47 8h6v78h14v8H33v-8h14z M12 20h76v5H12z M16 24h4L8 54h36L32 24h4l12 30a16 8 0 0 1-40 0z M64 24h4l12 30a16 8 0 0 1-40 0l12-30h4L40 54h36z"/></symbol>
-      <symbol id="g-bell" viewBox="0 0 100 100"><path d="M44 6h12v8h-12z M50 14c-18 0-24 16-24 34 0 14-6 22-14 28v6h76v-6c-8-6-14-14-14-28 0-18-6-34-24-34z M40 86h20a10 10 0 0 1-20 0z"/></symbol>
-      <symbol id="g-sphere" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 6a44 44 0 1 1 0 88a44 44 0 1 1 0-88z M34 22a14 10 -30 1 0 1 0z"/></symbol>
-      <symbol id="g-comet" viewBox="0 0 100 100"><path d="M70 30 l6 -22 2 22 20 -6 -18 12 16 14 -20 -6 -4 22 -6 -22 -60 40 52 -50 -50 -10 z"/></symbol>
-    </defs></svg>
-    <div class="glyph-row shade"><svg><use href="#g-square"/></svg><svg><use href="#g-solid"/></svg><svg><use href="#g-hourglass"/></svg><svg><use href="#g-compass"/></svg><svg><use href="#g-scales"/></svg><svg><use href="#g-bell"/></svg><svg><use href="#g-sphere"/></svg><svg><use href="#g-comet"/></svg></div>
-    <div class="glyph-row cut"><svg><use href="#g-square"/></svg><svg><use href="#g-solid"/></svg><svg><use href="#g-hourglass"/></svg><svg><use href="#g-compass"/></svg><svg><use href="#g-scales"/></svg><svg><use href="#g-bell"/></svg><svg><use href="#g-sphere"/></svg><svg><use href="#g-comet"/></svg></div>
-  </div>
-  <div class="word-band" aria-hidden="true"><canvas class="word-canvas"></canvas></div>
   <p class="legal">&copy; 2026 Joshua Trommel &middot; MIT License &middot; Art: D&uuml;rer, <i>Melencolia I</i>, 1514 &middot; Observations are not proofs.</p>
 </footer>
-<script src="footer-band.js" defer></script>
 </body>
 </html>
