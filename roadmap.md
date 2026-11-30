@@ -106,3 +106,6 @@ Compared against Brilliant, Perplexity, Wolfram|Alpha, Papers by ReadCube, NASA,
 
 ## Ingested 2026-11-16
 - [ ] (Note "Noema") Needs a more original brand kit/design system; the blue is kind of redundant. README does not need the website URL.
+
+## Ingested 2026-11-29
+- [ ] OEIS A402754: Michel Marcus commented that the arXiv link is missing the usual information, see A397581 for the format; fix and propose the draft
