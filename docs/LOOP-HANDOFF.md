@@ -1,4 +1,4 @@
-# Noema loop handoff (2026-10-30, morning)
+# Noema loop handoff (2026-11-29, evening)
 
 ## What a loop is
 
