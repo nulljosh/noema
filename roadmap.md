@@ -110,3 +110,7 @@ Compared against Brilliant, Perplexity, Wolfram|Alpha, Papers by ReadCube, NASA,
 - [ ] (Note "Noema") Needs a more original brand kit/design system; the blue is kind of redundant. README does not need the website URL.
 
 ## Ingested 2026-11-29
+
+## Ingested 2026-12-07
+- [ ] (Note "Oeis") Reply to the emails. Newest: Michel Marcus reviewed the A332718 changes on 2026-12-07, read and answer at https://oeis.org/draft/A332718 (email replies are discarded).
+- [ ] (Note "Oeis") "Interface app etc" (Q: an app for handling OEIS drafts?)
