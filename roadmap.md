@@ -61,7 +61,7 @@ Each tick adds the sharpest next question its result raised. Prune anything that
 - [ ] **CS:** machine-check R(4) = 79 and A004147(4) in Lean. BB(4) = 107 is not yet proved in Lean here, and the 4-state tree is far larger, so it needs the symmetry weights proved sound first.
 - [ ] **CS:** an independent count of the 5-state halters past step 2000 that does not use halters.c deciders (now only argued complete by A004147(5) minus the two-program count to 2000).
 - [ ] **Biology:** after the held-out benchmark, predict the effect class of every HBB substitution and score it only against held-out ClinVar records.
-- [ ] **Physics:** the 3x3 and 4x4 Ising rows are missing from OEIS. Draft an entry for Joshua to review before anything is submitted.
+- [ ] **Physics:** the triangular antiferromagnet sequence (6, 42, 42, 3630, ...) is written up for OEIS in `physics/OEIS-DRAFT.md`, for Joshua to review before it is submitted. It goes ahead of the square-lattice 3x3 and 4x4 rows, which are two finite rows and a weaker entry.
 - [ ] **Physics (Joshua or a browser):** read Wei, Lu and Ke, J. Math. 2022, DOI 10.1155/2022/4120166 (hexagon torus matchings by Pfaffians), the 2006 CPC triangular enumeration paper, and Fee and Granville 1991 / Ford and Jha 1993 on Wendt. All block scripts. They decide whether the triangular formula and the 2n+1 bound are new (the OEIS and arXiv pass of 2026-10-27 found neither).
 - [ ] **Physics:** an independent Pfaffian (four-determinant) count of the honeycomb torus matchings by parity class for n up to 8, as a check on step 4 of TRIANGULAR.md that does not use the closed form.
 - [ ] **Chemistry:** extend the A000628 check past its 38 published terms with a brute force of steric unrooted trees, since the formula has only the b-file behind it there.
@@ -86,7 +86,7 @@ Riemann stays literature-only. No structure prediction, model training, autonomo
 
 ## State 2026-12-07
 
-- **OEIS:** A399346 (rev #41), A332718 (rev #10, 34 terms) and the new runtime spectrum A402754 (rev #8) are all proposed. That is the 3-edit limit, so the A332717 b-file and the Ising 3x3 and 4x4 rows wait for a slot.
+- **OEIS:** A399346 (rev #41), A332718 (rev #10, 34 terms) and the new runtime spectrum A402754 (rev #8) are all proposed. That is the 3-edit limit, so the A332717 b-file (all 195 terms rechecked 2026-12-07) and then the triangular antiferromagnet sequence (`physics/OEIS-DRAFT.md`) wait for a slot.
 - **Landing:** hero now matches Keyrate and Plank (live result under the buttons, claim chips drifting at three depths), SF on Apple and self-hosted Inter elsewhere, no clipping at phone width. Deployed, plus one small captioned chart per field from each lane's own numbers (`viz.js`). No known gaps left.
 - **Apps:** `macos/` has a `NoemaiOS` target (iOS 17+, same SwiftUI views, 1024 icon, name Noema). Builds and runs in the simulator; no store record or TestFlight build yet. Version is 1.2.0 (build 3) since 2026-12-07, Mac tests pass; not uploaded, and the copy in ~/Applications is still 1.0.0.
 
