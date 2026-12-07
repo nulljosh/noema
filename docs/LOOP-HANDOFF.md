@@ -87,7 +87,7 @@ A separate loop works Joshua's OEIS submissions, hourly when it runs. It was sto
 Next, in order:
 
 1. When a slot opens, upload `cs/b332717.txt` to A332717 with the text in `docs/OEIS-A332718.md`. All 195 terms matched a fresh run on 2026-12-07, and a second program matched rows 1 to 24.
-2. After that, the triangular antiferromagnet sequence, ready in `physics/OEIS-DRAFT.md`. Joshua reviews it before it is submitted.
+2. After that, the triangular antiferromagnet sequence, ready in `physics/OEIS-DRAFT.md`. Joshua got the summary on 2026-12-07, no reading left for him.
 3. PP(182) needs a new lever. Depth 3 on its 10 straddle seeds (about 12 minutes a seed) is the last unexplored space near it.
 
 Restart prompt:

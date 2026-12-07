@@ -1,6 +1,6 @@
 # OEIS draft: triangular antiferromagnet ground states
 
-Not submitted. Joshua reviews it first. It goes in after the A332717 b-file, once a slot opens.
+Not submitted. Joshua got the summary in chat on 2026-12-07 and does not want to read the draft, so do not send him back to it. It goes in after the A332717 b-file, once a slot opens.
 
 ## Ready to paste (internal format, `edit?seq=A999999999&internal=1`)
 
