@@ -50,12 +50,12 @@ Each tick adds the sharpest next question its result raised. Prune anything that
 
 - [ ] **Math:** binary patterns in the longest-surviving residues mod 2^20.
 - [ ] **Math:** Lean-check one whole level of the tree (every class mod 2^8 that closes does so in 13 steps), so the A100982 row becomes machine-checked rather than observed.
-- [ ] **CS:** OEIS. Submitted for review 2026-10-28 from Joshua's account: A386859 (a(5)), A399346 (to 130 terms), A394183 (to 27 terms). OEIS allows 3 pending edits per user; A332718 (`docs/OEIS-A332718.md`) and A399346 (after its fix) were proposed 2026-11-26, and the runtime-spectrum sequence (`docs/OEIS-runtime-spectrum.md`, now A402754) is in; the A332717 b-file needs Joshua's file upload. Entries ready in internal format in the session scratchpad (`oeisedit/`).
+- [ ] **CS:** OEIS. Submitted for review 2026-10-28 from Joshua's account: A386859 (a(5)), A399346 (to 130 terms), A394183 (to 27 terms). OEIS allows 3 pending edits per user; A332718 (`docs/OEIS-A332718.md`) and A399346 (after its fix) were proposed 2026-11-26, and the runtime-spectrum sequence (`docs/OEIS-runtime-spectrum.md`, now A402754) is in. Next up is the A332717 b-file: `cs/b332717.txt`, with the text to paste in `docs/OEIS-A332718.md`.
   - 2026-11-12 (mail): Sean A. Irvine **published** A394183 and A386859, so two slots are open for A332718 and the runtime-spectrum sequence. A399346 is still in draft with his comment: "'a(n) <= 5 exactly for the n in this list' is unclear. What list? Also, multiple consecutive comments need to be signed as a block. See the Style sheet." Fix at https://oeis.org/draft/A399346 (reply on the page, not by mail).
   - 2026-11-26: A399346 fixed and **proposed** (rev #36). Comment rewritten and signed as one block, b-file replaced with n = 1..181 (`b399346_2.txt`), reply posted to Irvine. DATA stays at 130 terms (OEIS 260-character limit). Now waiting on an editor (`oeis` skill).
   - 2026-11-26: A332718 extended to 34 terms and **proposed** (rev #7), checked against an independent Brent run for n = 20 to 22. Next free slot: the runtime-spectrum sequence (`docs/OEIS-runtime-spectrum.md`), then the A332717 b-file.
   - 2026-11-29: A402754 arXiv link fixed to `arXiv:0906.3749 [math.LO], 2009` per Michel Marcus, Discussion note posted, proposed again (rev #5). A399346 and A332718 still proposed; mails archived. All three drafts are out for review.
-  - 2026-12-07: A332718 got its EXTENSIONS line per Jason Yuen, reply posted, proposed again (rev #10). Yuen tidied A399346 (rev #41) and A402754 (rev #8) himself and proposed both on 2026-12-01. All three slots still full.
+  - 2026-12-07: A332718 got its EXTENSIONS line per Jason Yuen, reply posted, proposed again (rev #10). Yuen tidied A399346 (rev #41) and A402754 (rev #8) himself and proposed both on 2026-12-01. All three slots still full. The A332717 submission text is rewritten (the old comment named a(22)-a(34), which are not the new rows in a triangle), and A332718 and A402754 are now watched in `discoveries.json`.
 - [ ] **CS:** PP(182) and on: the first open n, with 221, 222, 227, 228, 231, 232 and 246 to 251 behind it. Known through 181, with 188 closed. The straddle search (witnesses come in adjacent pairs, so run `nbhd.c` depth 2 from the machines printing the two counts either side of a hole) closed 177, 178 and 188, but it closes no remaining hole below 260, so 182 needs a different lever. A lower bound of 7 needs the 6-state halters, out of reach.
 - [ ] **CS:** sorting networks at n = 8 (19), then 9 (25), with permutation symmetry and subsumption pruning.
 - [ ] **CS:** machine-check R(4) = 79 and A004147(4) in Lean. BB(4) = 107 is not yet proved in Lean here, and the 4-state tree is far larger, so it needs the symmetry weights proved sound first.
@@ -84,11 +84,11 @@ Riemann stays literature-only. No structure prediction, model training, autonomo
 - [ ] Check for stale stuff.
 - [ ] See if we need to reply to any of the websites we submitted to. Joshua got a few emails asking to update stale links, and thinks they may be addressed already. Nothing from them in Mail for 2026-11-09 to 11-13.
 
-## State 2026-11-26
+## State 2026-12-07
 
-- **OEIS:** A399346 (rev #36), A332718 (rev #7, 34 terms) and the new runtime spectrum A402754 are all proposed. That is the 3-edit limit, so the A332717 b-file and the Ising 3x3 and 4x4 rows wait for a slot.
+- **OEIS:** A399346 (rev #41), A332718 (rev #10, 34 terms) and the new runtime spectrum A402754 (rev #8) are all proposed. That is the 3-edit limit, so the A332717 b-file and the Ising 3x3 and 4x4 rows wait for a slot.
 - **Landing:** hero now matches Keyrate and Plank (live result under the buttons, claim chips drifting at three depths), SF on Apple and self-hosted Inter elsewhere, no clipping at phone width. Deployed, plus one small captioned chart per field from each lane's own numbers (`viz.js`). No known gaps left.
-- **Apps:** `macos/` has a `NoemaiOS` target (iOS 17+, same SwiftUI views, 1024 icon, name Noema). Builds and runs in the simulator; no store record or TestFlight build yet.
+- **Apps:** `macos/` has a `NoemaiOS` target (iOS 17+, same SwiftUI views, 1024 icon, name Noema). Builds and runs in the simulator; no store record or TestFlight build yet. Version is 1.2.0 (build 3) since 2026-12-07, Mac tests pass; not uploaded, and the copy in ~/Applications is still 1.0.0.
 
 ## UI gaps (mobbin pass 2026-11-24)
 

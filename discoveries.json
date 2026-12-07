@@ -53,11 +53,33 @@
    "id": "runtimes",
    "lane": "cs",
    "title": "How many different running times halters have",
-   "plain": "Machines with 1 to 5 states stop after 1, 6, 21, 79 and 1,207 distinct step counts. Not in OEIS; a draft waits for a free slot.",
+   "plain": "Machines with 1 to 5 states stop after 1, 6, 21, 79 and 1,207 distinct step counts. It was not in OEIS, so we sent it as a new sequence.",
    "level": "candidate",
    "date": "2026-10-27",
    "source": "docs/OEIS-runtime-spectrum.md",
-   "watch": []
+   "watch": [
+    {
+     "kind": "oeis",
+     "seq": "A402754",
+     "sent": "new sequence, 5 terms"
+    }
+   ]
+  },
+  {
+   "id": "rule110",
+   "lane": "cs",
+   "title": "Rule 110 on a ring, to 34 cells",
+   "plain": "Rule 110 on a ring of cells always ends up repeating. OEIS listed how many different repeat lengths are possible for rings up to 21 cells; this takes it to 34.",
+   "level": "candidate",
+   "date": "2026-10-28",
+   "source": "cs/rule110.json",
+   "watch": [
+    {
+     "kind": "oeis",
+     "seq": "A332718",
+     "sent": "34 terms"
+    }
+   ]
   },
   {
    "id": "sdse",

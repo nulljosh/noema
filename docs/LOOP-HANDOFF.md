@@ -1,4 +1,4 @@
-# Noema loop handoff (2026-11-29, evening)
+# Noema loop handoff (2026-12-07, small hours)
 
 ## What a loop is
 
@@ -47,7 +47,7 @@ Repo links: after the labs split (2026-10-29) every link in the repo points at g
 
 Mac app (`macos/`): reads `discoveries.json` and checks OEIS and ClinicalTrials.gov live; installed at ~/Applications/Noema.app. Add a row to `discoveries.json` for each new or reported result.
 
-Outside the lab: two reports went to the NLM help desk on 2026-10-28, SD-as-SE (`medicine/docs/SDSE-NOTE.md`) and sign slips (`medicine/docs/SIGN-NOTE.md`). OEIS drafts are checked with curl on the public page https://oeis.org/draft?user=Joshua%20Trommel, so Joshua's Safari tabs stay his; open a new tab only to edit. OEIS edits in review from Joshua's account: A386859 (a(5)) and A394183 (to 27 terms; the draft link now points at nulljosh/noema and a reply went to Jason Yuen on 2026-10-30). A399346 (b-file to n = 181, fixed 2026-11-26) and A332718 (34 terms, 2026-11-26) are proposed. A402754 (distinct running times of halting machines: 1, 6, 21, 79, 1207) had its arXiv link fixed on 2026-11-29 per Michel Marcus, a note went on its Discussion, and it was proposed again as rev 5. On 2026-12-07 A332718 got the EXTENSIONS line Jason Yuen asked for and was proposed again as rev 10. All three wait on OEIS editors, which fills the three-edit limit. Queued for the next free slot: the A332717 b-file (same upload route as the A399346 one, a File set on the edit page's upload input), then the Ising rows.
+Outside the lab: two reports went to the NLM help desk on 2026-10-28, SD-as-SE (`medicine/docs/SDSE-NOTE.md`) and sign slips (`medicine/docs/SIGN-NOTE.md`). OEIS drafts are checked with curl on the public page https://oeis.org/draft?user=Joshua%20Trommel, so Joshua's Safari tabs stay his; open a new tab only to edit. A386859 (a(5)) and A394183 (to 27 terms) were published on 2026-11-12. A399346 (b-file to n = 181, fixed 2026-11-26) and A332718 (34 terms, 2026-11-26) are proposed. A402754 (distinct running times of halting machines: 1, 6, 21, 79, 1207) had its arXiv link fixed on 2026-11-29 per Michel Marcus, a note went on its Discussion, and it was proposed again as rev 5. On 2026-12-07 A332718 got the EXTENSIONS line Jason Yuen asked for and was proposed again as rev 10. All three wait on OEIS editors, which fills the three-edit limit. Queued for the next free slot: the A332717 b-file (same upload route as the A399346 one, a File set on the edit page's upload input), then the Ising rows.
 
 ## Restart prompts
 
@@ -83,10 +83,15 @@ Continue Noema across every lane. Read CLAUDE.md and roadmap.md. Build the claim
 
 ## OEIS loop (2026-12-07)
 
-A separate loop works Joshua's OEIS submissions, hourly. It is not the research loop above. State lives in `ledger.md` and `roadmap.md`. A332718 got the EXTENSIONS line an editor asked for and was proposed again (rev 10). A399346 (rev 41) and A402754 (rev 8) are proposed too, so all three slots are full and nothing new is submitted until one clears. Next in queue: the A332717 b-file.
+A separate loop works Joshua's OEIS submissions, hourly when it runs. It was stopped on 2026-12-07 with nothing left to answer; restart it when an editor writes. It is not the research loop above. It handles OEIS mail only: never touch, file or archive any other mail. State lives in `ledger.md` and `roadmap.md`. A332718 got the EXTENSIONS line an editor asked for and was proposed again (rev 10). A399346 (rev 41) and A402754 (rev 8) are proposed too, so all three slots are full and nothing new is submitted until one clears. 
+Next, in order:
+
+1. When a slot opens, upload `cs/b332717.txt` to A332717 with the text in `docs/OEIS-A332718.md`.
+2. Write the Ising 3x3 and 4x4 rows as the edit after that.
+3. PP(182) needs a new lever. Depth 3 on its 10 straddle seeds (about 12 minutes a seed) is the last unexplored space near it.
 
 Restart prompt:
 
 ```text
-/loop 1h /oeis check macOS Mail for OEIS emails and work them
+/loop 1h /oeis check macOS Mail for OEIS emails only and work them, no other mail
 ```
