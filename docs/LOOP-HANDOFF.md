@@ -80,3 +80,13 @@ Cross-lab (use when both lanes are quiet):
 ```text
 Continue Noema across every lane. Read CLAUDE.md and roadmap.md. Build the claims ledger: a claims.json in each lane with claim, exact domain, bound, level (observed, written, machine-checked, literature) and source, then make each landing page render its claims from it. Add the Fieldbook links. Run every lane's tests and ./deploy.sh's checks, but do not deploy without Joshua's yes. Stop at the end of the cycle.
 ```
+
+## OEIS loop (2026-12-07)
+
+A separate loop works Joshua's OEIS submissions, hourly. It is not the research loop above. State lives in `ledger.md` and `roadmap.md`. A332718 got the EXTENSIONS line an editor asked for and was proposed again (rev 10). A399346 (rev 41) and A402754 (rev 8) are proposed too, so all three slots are full and nothing new is submitted until one clears. Next in queue: the A332717 b-file.
+
+Restart prompt:
+
+```text
+/loop 1h /oeis check macOS Mail for OEIS emails and work them
+```
