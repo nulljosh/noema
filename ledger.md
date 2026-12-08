@@ -28,3 +28,4 @@ Older rows: [ledger-1.md](ledger-1.md), [ledger-2.md](ledger-2.md), [ledger-3.md
 - 2026-11-29: A402754 arXiv link fixed per Michel Marcus (math.LO, 2009), Discussion note, re-proposed (rev #5). A399346 and A332718 proposed, mails archived.
 - 2026-12-07: A332718 EXTENSIONS line added per Jason Yuen, reply posted, re-proposed (rev #10). A399346 (rev #41) and A402754 (rev #8) tidied and proposed by Yuen on 2026-12-01.
 - 2026-12-07: A332718 marked reviewed by Michel Marcus (rev #11), no questions. Waits on final approval.
+- 2026-12-07: A332718 published by Michael De Vlieger (rev #12, 34 terms). A399346 comment cut to one line per Sean A. Irvine, reply posted, re-proposed (rev #44). One slot is open.
