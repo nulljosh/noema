@@ -7,16 +7,16 @@
 <meta name="description" content="A small lab for every STEM field. Exact questions, fixed bounds, checks that can fail, and claims that stay as small as the evidence.">
 <meta property="og:title" content="Noema. A thought, checked."><meta property="og:description" content="One lab for every STEM field. One rule: show your work."><meta property="og:image" content="https://noema.jaybulb.com/og.png"><meta property="og:url" content="https://noema.jaybulb.com/"><meta name="twitter:card" content="summary_large_image">
 <script>if (location.hostname === 'evidna.jaybulb.com') location.replace('https://noema.jaybulb.com/biology/');</script>
-<meta name="theme-color" content="#000f1e">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- Dressed after Nous Research: a navy page in a thin blue frame, giant thin condensed caps, tiny caps labels,
-     small square buttons, one electric blue band with halftone art in alternating rows, a terminal window over art.
-     Art: Albrecht Duerer, Melencolia I (1514, public domain, via Wikimedia Commons), cut into dot masks by scripts/dither-art.py.
-     Type is San Francisco on Apple devices and self-hosted Inter elsewhere (brand/tokens.css), bold caps for display. Tokens: brand/tokens.css. -->
-<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="hero.css?v=3">
+<!-- Dressed after Joshua Tree's landing (2026-12-10): a painted hero card (Noema navy, Duerer's Melencolia I cut into dots), pill buttons,
+     tracked-caps labels, sentence-case Tree Sans display type, light and dark from the system. Art: Albrecht Duerer, Melencolia I
+     (1514, public domain, via Wikimedia Commons), cut into dot masks by scripts/dither-art.py. Tokens: brand/tokens.css. -->
+<link rel="preload" href="/fonts/TreeSansDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/TreeSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="hero.css?v=4">
 <script src="hero.js?v=3" defer></script>
 <script src="viz.js?v=1" defer></script>
 </head>
@@ -34,14 +34,17 @@
 
 <main id="top">
 <section class="hero">
-  <div class="wrap center hero-copy">
-    <p class="label">Open lab &middot; MIT license</p>
-    <h1 class="display">Prove it</h1>
-    <p class="def"><b>noema</b> <i>(noun, from Greek &nu;&oacute;&eta;&mu;&alpha;)</i>: a thought. Not the act of thinking, but what the thinking lands on.</p>
-    <p class="lead">One lab for every STEM field. One rule: show your work.</p>
-    <div class="cta cta-big">
-      <a class="btn btn-solid" href="proofs/">Read the proofs</a>
-      <a class="btn btn-ghost" href="#fields">See the fields</a>
+  <div class="hero-card">
+    <div class="hero-copy">
+      <img class="hero-mark" src="logo.svg" alt="" width="48" height="48">
+      <h1>A thought, <em>checked.</em></h1>
+      <p class="lead">One lab for every STEM field. One rule: show your work.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="proofs/">Read the proofs</a>
+        <a class="btn btn-ghost" href="#fields">See the fields</a>
+      </div>
+      <a class="prompt-pill" href="https://github.com/nulljosh/noema/blob/main/ledger.md"><span>noema %</span><i>robin.py 10^7: no counterexample to Robin's inequality</i></a>
+      <p class="def"><b>noema</b> <i>(noun, from Greek &nu;&oacute;&eta;&mu;&alpha;)</i>: a thought. Not the act of thinking, but what the thinking lands on.</p>
     </div>
     <div class="nwall" id="nwall" aria-live="off"></div>
   </div>
@@ -51,14 +54,14 @@
   <div class="wrap center">
     <img class="mark" src="logo.svg" alt="" width="56" height="56">
     <p class="label">Eleven fields live</p>
-    <h2 class="display">Every field</h2>
+    <h2 class="display">Every field, one loop.</h2>
     <div class="cols">
       <p>Eleven lanes run the same loop: one exact question, a fixed bound, a second check.</p>
       <p>Most results reproduce known work. The first candidate for something new: an exact, proved formula linking frustrated magnets to Wendt's determinant. It is still being checked against the literature.</p>
     </div>
     <div class="cta"><a class="btn btn-ghost" href="https://github.com/nulljosh/noema/blob/main/roadmap.md#discovery-ledger">Read the ledger</a><a class="btn btn-solid" href="https://github.com/nulljosh/noema">Source</a></div>
     <div class="cells">
-      <div class="cell"><i class="lg" style="--g: url(brand/glyphs/math.svg)" aria-hidden="true"></i><p class="label">Math</p><h3><a class="stretch" href="math/">Collatz, checked</a></h3><p>The residue tree matches two published sequences to level 24, with three lemmas proved in Lean.</p><div class="viz" data-viz="collatz"></div><p class="vcap">24 levels of the residue tree, each matching OEIS A076227</p><p class="src" aria-label="Checked against"><a href="https://oeis.org/A076227">OEIS A076227</a><a href="proofs/">Lean</a></p><b aria-hidden="true">Open the workbench &rarr;</b></div>
+      <div class="cell"><i class="lg" style="--g: url(brand/glyphs/math.svg)" aria-hidden="true"></i><p class="label">Math</p><h3><a class="stretch" href="math/">Collatz and Riemann</a></h3><p>The Collatz residue tree matches two published sequences to level 24, with three lemmas proved in Lean. New: Robin's inequality, a statement equivalent to the Riemann hypothesis, holds for every n up to ten million.</p><div class="viz" data-viz="collatz"></div><p class="vcap">24 levels of the residue tree, each matching OEIS A076227</p><p class="src" aria-label="Checked against"><a href="https://oeis.org/A076227">OEIS A076227</a><a href="proofs/">Lean</a><a href="https://oeis.org/A067698">OEIS A067698</a></p><b aria-hidden="true">Open the workbench &rarr;</b></div>
       <div class="cell"><i class="lg" style="--g: url(brand/glyphs/cs.svg)" aria-hidden="true"></i><p class="label">Computer science</p><h3><a class="stretch" href="https://github.com/nulljosh/noema/tree/main/cs">Busy Beaver</a></h3><p>Every 3- and 4-state machine settled, with BB(2), BB(3) and BB(2,3) proved in Lean. Every halting 5-state machine counted: 64,068,865,333,248 steps in all, a new term for OEIS A386859.</p><div class="viz" data-viz="cs"></div><p class="vcap">distinct halting times for 1 to 5 states (log scale)</p><p class="src" aria-label="Checked against"><a href="https://oeis.org/A386859">OEIS A386859</a><a href="https://bbchallenge.org">bbchallenge</a><a href="proofs/">Lean</a></p><b aria-hidden="true">Read the study &rarr;</b></div>
       <div class="cell"><i class="lg" style="--g: url(brand/glyphs/physics.svg)" aria-hidden="true"></i><p class="label">Physics</p><h3><a class="stretch" href="https://github.com/nulljosh/noema/tree/main/physics">Tiny magnets</a></h3><p>Frustrated magnets on a triangle grid, counted exactly for any size. The count turns out to be built from Wendt's determinant, a tool from work on Fermat's Last Theorem.</p><div class="viz" data-viz="physics"></div><p class="vcap">heat-capacity peak for L = 2 to 10, falling from 2.511 to 2.345 toward Onsager's 2.269 (dashed)</p><p class="src" aria-label="Checked against"><a href="https://oeis.org/A048954">OEIS A048954</a></p><b aria-hidden="true">Read the study &rarr;</b></div>
       <div class="cell"><i class="lg" style="--g: url(brand/glyphs/chemistry.svg)" aria-hidden="true"></i><p class="label">Chemistry</p><h3><a class="stretch" href="https://github.com/nulljosh/noema/tree/main/chemistry">Counting molecules</a></h3><p>How many alkanes you can build from up to 100 carbon atoms, matching the published counts.</p><div class="viz" data-viz="chemistry"></div><p class="vcap">alkane isomers for 1 to 10 carbons: 1, 1, 1, 2, 3, 5, 9, 18, 35, 75</p><p class="src" aria-label="Checked against"><a href="https://oeis.org/A000602">OEIS A000602</a></p><b aria-hidden="true">Read the study &rarr;</b></div>
@@ -77,12 +80,12 @@
 <section id="method">
   <div class="wrap center">
     <p class="label">The loop</p>
-    <h2 class="display">Show your work</h2>
+    <h2 class="display">Show your work.</h2>
     <div class="steps">
-      <article><div class="art" style="--img: url(art/square.png)" aria-hidden="true"></div><p class="label">One</p><h3>Ask one exact question</h3><p>A fixed bound and a clear stop. No open-ended searching.</p></article>
-      <article><div class="art" style="--img: url(art/scales.png)" aria-hidden="true"></div><p class="label">Two</p><h3>Check it a second way</h3><p>Brute force, a closed formula or the primary source. Two methods must agree.</p></article>
-      <article><div class="art" style="--img: url(art/solid.png)" aria-hidden="true"></div><p class="label">Three</p><h3>Search before calling it new</h3><p>A match in the literature means reproduced, which still counts as a win.</p></article>
-      <article><div class="art" style="--img: url(art/hourglass.png)" aria-hidden="true"></div><p class="label">Four</p><h3>Write it in the ledger</h3><p>Claim, check and source in one row, so no page can say more than the ledger holds.</p></article>
+      <article><p class="label">One</p><h3>Ask one exact question</h3><p>A fixed bound and a clear stop. No open-ended searching.</p></article>
+      <article><p class="label">Two</p><h3>Check it a second way</h3><p>Brute force, a closed formula or the primary source. Two methods must agree.</p></article>
+      <article><p class="label">Three</p><h3>Search before calling it new</h3><p>A match in the literature means reproduced, which still counts as a win.</p></article>
+      <article><p class="label">Four</p><h3>Write it in the ledger</h3><p>Claim, check and source in one row, so no page can say more than the ledger holds.</p></article>
     </div>
   </div>
 </section>
