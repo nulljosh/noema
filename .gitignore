@@ -3,3 +3,4 @@ dist/
 .DS_Store
 __pycache__/
 build/
+math/benchmarks/zeta-*-unchecked.json

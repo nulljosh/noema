@@ -151,13 +151,17 @@ The Riemann hypothesis has many equivalent forms that can be checked one case at
 
 **Lagarias's criterion.** RH holds exactly when sigma(n) <= H_n + exp(H_n) ln H_n for every n (Lagarias 2002). `lagarias.py` checks every n up to 10^7. It holds strictly, and the integer gap matches all 20,000 terms of the A057641 b-file. Past 5040 this adds nothing to the Robin check, so it serves as a second, independent check of the same range.
 
-**Zeros on the critical line.** `zeta.py` computes zeta(1/2 + it) from scratch by Euler-Maclaurin, the Riemann-Siegel theta by its asymptotic series, and finds zeros as sign changes of the real function Z(t) on 12 points per Gram interval. Two zeros can sit closer than one grid step, so every dip in |Z| with no sign change on either side is searched by golden section.
+**Zeros on the critical line.** `zeta.py` computes zeta(1/2 + it) from scratch by Euler-Maclaurin, the Riemann-Siegel theta by its asymptotic series, and finds zeros as sign changes of the real function Z(t) on 12 evenly spaced points per Gram interval. Two zeros can sit closer than one grid step, so dips in |Z| with no sign change are also searched by golden section.
 
-| Zeros | Time | Largest difference from Odlyzko | Gram's law failures | Pairs inside one grid step |
-| ---: | ---: | ---: | ---: | ---: |
-| 1,000 | 3 s | 5.1e-10 | 42 = A114856 | 0 |
-| 10,000 | 192 s | 2.9e-9 | 824 = A114856 | 3 |
+| Zeros | Time | Largest difference from Odlyzko | Gram's law failures | Dips searched | Hidden pairs |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 6 s | 5.2e-10 | 42 = A114856 | 479 | 0 |
+| 10,000 | 419 s | 2.9e-9 | 824 = A114856 | 5,026 | 0 |
 
-At 10,000 zeros the plain sign-change scan would have missed six zeros, in three pairs near t = 5229.2, 7005.1 and 7712.8. The dip search finds all three. The pair near 7005 is Lehmer's pair from 1956, zeros 6709 and 6710, at 0.042 of the mean spacing. Gram failures are also read a second way, from Odlyzko's zeros alone, and the two lists agree.
+The closest pair is Lehmer's pair from 1956, zeros 6709 and 6710 near t = 7005.08, at 0.042 of the mean spacing. The plain grid catches it by sign changes. Gram failures are also read a second way, from Odlyzko's zeros alone, and the two lists agree.
 
-**Limits.** A sign-change scan shows zeros that exist; it does not prove there are no others. Turing's method turns the count into a rigorous one and is the next study. Billions of zeros are already verified (Gourdon 2004; Platt and Trudgian 2021), so every result here is a reproduction.
+**A corrected error.** The first 10,000-zero run reported three pairs hidden inside one grid step. Code review found the grid points drifting toward each Gram point, so some steps were 0.17 wide instead of 0.075. On the corrected grid no pair is hidden. The ledger keeps both the claim and its correction.
+
+**Limits.** A sign-change scan shows zeros that exist; it does not prove there are no others. The dip search is a heuristic, and the count is trusted here only because it matches Odlyzko's. Turing's method turns the count into a rigorous one and is the next study. Billions of zeros are already verified (Gourdon 2004; Platt and Trudgian 2021), so every result here is a reproduction.
+
+**Next.** Turing's method on the 1,000- and 10,000-zero counts, so the count is proved rather than matched; then Robin's inequality past 10^7 through superabundant numbers only. Every step stays a reproduction until something here goes beyond the published record.

@@ -16,7 +16,7 @@ Finite checks of statements equivalent to RH, each reproduced against a publishe
 - [x] Lagarias, every n to 10^7 (`lagarias.py`): holds, all 20,000 A057641 b-file terms match, tightest n = 12 at 0.98864.
 - [ ] Robin past 10^7 through superabundant numbers only (Akbary and Friggstad: a least counterexample would be superabundant). Read the paper first, then generate every superabundant number to 10^30 and check each in decimal.
 - [x] Zeta zeros, first 1,000 (`zeta.py`): all match Odlyzko to 5e-10; 42 Gram's-law failures = A114856.
-- [x] 10,000 zeros (`zeta.py 10000`, 192 s): all match Odlyzko to 3e-9, 824 Gram failures = A114856. Three pairs fall inside one grid step (zeros near 5229.2, 7005.1, 7712.8) and are found only by the dip search; Lehmer's pair 6709/6710 at 0.042 of the mean spacing.
+- [x] 10,000 zeros (`zeta.py 10000 zeros1 b114856.txt`, 419 s): all match Odlyzko to 3e-9, 824 Gram failures = A114856. Lehmer's pair 6709/6710 (0.042 of the mean spacing) is caught by ordinary sign changes on the 12-per-Gram grid; the dip search found no hidden pair. (A first run reported three hidden pairs; that came from a grid bug, fixed the same day.)
 - [ ] Turing's method on the 1,000-zero count, so the count becomes rigorous rather than observed.
 - [ ] Lehmer pairs among the first 10,000 zeros, against the published list.
 

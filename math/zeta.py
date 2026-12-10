@@ -15,6 +15,8 @@ cannot see two zeros inside one grid step, so this is observed, not a rigorous c
 method). Finite checks say nothing about RH itself.
 
   python3 zeta.py [K] [odlyzko-file] [A114856 b-file]   default K = 1000
+
+Writes benchmarks/zeta-K.json when checked against Odlyzko, else benchmarks/zeta-K-unchecked.json.
 """
 import json
 import math
@@ -23,7 +25,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LATEST = os.path.join(HERE, 'benchmarks', 'zeta-latest.json')
+BENCH = os.path.join(HERE, 'benchmarks')
 TWO_PI = 2 * math.pi
 # B_2 .. B_20 over (2k)!
 BERN = [1 / 6, -1 / 30, 1 / 42, -1 / 30, 5 / 66, -691 / 2730, 7 / 6, -3617 / 510, 43867 / 798, -174611 / 330]
@@ -136,19 +138,22 @@ def scan(k_zeros, t_end, per_interval=12):
             continue
         if g > t_end:  # the tail past the last Gram point, on the same grid
             g = t_end
+        start = prev_t
         for j in range(1, per_interval + 1):
-            t = prev_t + (g - prev_t) * j / per_interval if j < per_interval else g
+            t = start + (g - start) * j / per_interval if j < per_interval else g
             zc = z_complex(t)
             worst_im = max(worst_im, abs(zc.imag))
             z = zc.real
             if (z > 0) != (prev_z > 0):
                 zeros.append(refine(prev_t, prev_z, t, z))
-            elif back and (back[1] > 0) == (prev_z > 0) and abs(prev_z) < abs(back[1]) and abs(prev_z) < abs(z):
+            elif back and abs(prev_z) < abs(back[1]) and abs(prev_z) < abs(z):
                 dips['searched'] += 1
                 sign = 1 if prev_z > 0 else -1
-                tm, fm = dip(back[0], prev_t, t, sign)
+                # search from back unless a zero lies between back and prev
+                a, fa = back if (back[1] > 0) == (prev_z > 0) else (prev_t, prev_z)
+                tm, fm = dip(a, prev_t, t, sign)
                 if fm < 0:
-                    lo = refine(back[0], back[1], tm, sign * fm)
+                    lo = refine(a, fa, tm, sign * fm)
                     hi = refine(tm, sign * fm, t, z)
                     ins = len(zeros)
                     while ins and zeros[ins - 1] > lo:  # the dip may span the previous step
@@ -178,7 +183,7 @@ def gram_failures_from_zeros(grams, zeros):
 def study(k=1000, odlyzko=None, bfile=None):
     t0 = time.time()
     ref = [float(x) for x in open(odlyzko).read().split()][:k] if odlyzko else None
-    t_end = (ref[-1] + 0.5) if ref else 1420.0
+    t_end = (ref[-1] + 0.5) if ref else gram_point(k)  # about k zeros without a table
     zeros, grams, worst_im, dips = scan(k, t_end)
     t1 = time.time()
     bad = [n for n, _, z in grams if (z > 0) == (n % 2 == 1)]  # (-1)^n Z(g_n) < 0
@@ -206,7 +211,8 @@ def study(k=1000, odlyzko=None, bfile=None):
 def main(argv):
     k = int(argv[1]) if len(argv) > 1 else 1000
     out, zeros = study(k, argv[2] if len(argv) > 2 else None, argv[3] if len(argv) > 3 else None)
-    with open(LATEST, 'w') as f:
+    path = os.path.join(BENCH, f'zeta-{k}.json' if len(argv) > 2 else f'zeta-{k}-unchecked.json')
+    with open(path, 'w') as f:
         json.dump(out, f, indent=1)
         f.write('\n')
     print(f"zeros found to t = {out['t_end']:.3f}: {out['zeros_found']}  max |Im Z| = {out['max_imag_of_Z']:.2e}  ({out['seconds']} s)")
