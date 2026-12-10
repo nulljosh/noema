@@ -30,6 +30,13 @@ class ZetaTests(unittest.TestCase):
         self.assertLess(fm, 0)
         self.assertTrue(7005.062866175 < tm < 7005.100564674)
 
+    def test_turing_count_below_300_is_exact(self):
+        from zeta import turing
+        zeros, grams, _, _ = scan(0, 300.0)
+        tu = turing(zeros, grams, 300.0)
+        self.assertTrue(tu['exact'])
+        self.assertEqual(tu['zeros_found_below'], tu['m'] + 1)
+
     def test_z_is_real(self):
         self.assertLess(abs(z_complex(1000.0).imag), 1e-10)
         self.assertGreater(Z(17.8455995404), 0)

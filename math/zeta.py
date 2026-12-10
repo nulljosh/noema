@@ -121,15 +121,16 @@ def dip(a, m, b, sign, tol=1e-9):
     return (c, fc) if fc < fd else (d, fd)
 
 
-def scan(k_zeros, t_end, per_interval=12):
+def scan(k_zeros, t_end, per_interval=12, t_start=10.0):
     """Zeros of Z on (10, t_end] and Z at every Gram point there. Returns zeros, gram list, max |Im|, dips.
 
     A grid step can hold two close zeros (a Lehmer pair) with no sign change at the grid points. Every local
     minimum of |Z| on the grid with no sign change either side is searched by golden section; if Z crosses
     there, the two zeros are refined on either side of the dip."""
-    zeros, grams, worst_im, dips = [], [], 0.0, {'searched': 0, 'pairs': []}
+    # min_abs_Z_grid: every sign the count rests on is read at a grid point, so this is the margin over float error
+    zeros, grams, worst_im, dips = [], [], 0.0, {'searched': 0, 'pairs': [], 'min_abs_Z_grid': math.inf}
     n = -1
-    prev_t, prev_z = 10.0, Z(10.0)
+    prev_t, prev_z = t_start, Z(t_start)
     back = None  # the grid point before prev
     while True:
         g = gram_point(n)
@@ -143,6 +144,7 @@ def scan(k_zeros, t_end, per_interval=12):
             t = start + (g - start) * j / per_interval if j < per_interval else g
             zc = z_complex(t)
             worst_im = max(worst_im, abs(zc.imag))
+            dips['min_abs_Z_grid'] = min(dips['min_abs_Z_grid'], abs(zc.real))
             z = zc.real
             if (z > 0) != (prev_z > 0):
                 zeros.append(refine(prev_t, prev_z, t, z))
@@ -180,6 +182,42 @@ def gram_failures_from_zeros(grams, zeros):
     return bad
 
 
+def brent_k(g):
+    """Gram blocks needed after g (Brent 1979, Theorem 3.2, from Lehman's bound on the integral of S(t))."""
+    return 0.0061 * math.log(g) ** 2 + 0.08 * math.log(g)
+
+
+def turing(zeros, grams, t_end, extra=40):
+    """Make the zero count below the last good Gram point g_m exact.
+
+    Brent: if K consecutive Gram blocks with union [g_m, g_p) satisfy Rosser's rule (a block [g_a, g_b) between
+    good Gram points holds at least b - a zeros) and K >= brent_k(g_p), then N(g_m) <= m + 1. The sign changes
+    already found give N(g_m) >= m + 1, so equality holds: every zero with 0 < t < g_m is on the critical line
+    and simple. Floating-point Z is trusted at the margin reported as min_abs_Z_at_block_ends."""
+    good = [(n, g, z) for n, g, z in grams if (z > 0) == (n % 2 == 0) and g < t_end]
+    m0, g0, z0 = good[-1]
+    tail_zeros, tail_grams, _, _ = scan(0, gram_point(m0 + extra), t_start=g0)
+    all_zeros = [z for z in zeros if z < g0] + tail_zeros
+    tail_good = [(m0, g0, z0)] + [(n, g, z) for n, g, z in tail_grams if (z > 0) == (n % 2 == 0)]
+    # start the chain at the first good Gram point above every zero of the main scan, so the count covers them all
+    start = next(i for i, e in enumerate(tail_good) if e[1] > zeros[-1])
+    m, gm, zm = tail_good[start]
+    below = sum(1 for z in all_zeros if z < gm)
+    ends = tail_good[start:]
+    used, need, margin = 0, None, abs(zm)
+    for (a, ga, _), (b, gb, zb) in zip(ends, ends[1:]):
+        if sum(1 for z in tail_zeros if ga < z < gb) < b - a:
+            break  # Rosser's rule fails; the chain is broken
+        used += 1
+        margin = min(margin, abs(zb))
+        if used >= brent_k(gb):
+            need = brent_k(gb)
+            break
+    return {'m': m, 'g_m': gm, 'zeros_found_below': below, 'blocks_used': used,
+            'brent_K': None if need is None else round(need, 3), 'min_abs_Z_at_block_ends': margin,
+            'exact': need is not None and below == m + 1}
+
+
 def study(k=1000, odlyzko=None, bfile=None):
     t0 = time.time()
     ref = [float(x) for x in open(odlyzko).read().split()][:k] if odlyzko else None
@@ -205,6 +243,7 @@ def study(k=1000, odlyzko=None, bfile=None):
         top = grams[-1][0]
         want = [x for x in oeis if x <= top]
         out['oeis_A114856'] = {'terms_in_range': len(want), 'match': want == bad}
+    out['turing'] = turing(zeros, grams, t_end)
     return out, zeros
 
 
@@ -220,6 +259,10 @@ def main(argv):
     if 'odlyzko' in out:
         print(f"vs Odlyzko: {out['odlyzko']}")
         print(f"bad Gram points agree with Odlyzko-derived list: {out['bad_lists_agree']}")
+    tu = out['turing']
+    print(f"smallest |Z| at a grid point: {out['dips']['min_abs_Z_grid']:.3g} (float error about {out['max_imag_of_Z']:.0e})")
+    print(f"Turing (Brent): N(g_{tu['m']}) = {tu['zeros_found_below']} exact: {tu['exact']} "
+          f"(blocks {tu['blocks_used']}, K {tu['brent_K']}, min |Z| {tu['min_abs_Z_at_block_ends']:.3g})")
     print(f"Gram points g_{out['gram_range'][0]}..g_{out['gram_range'][1]}: {len(out['bad_gram_points'])} bad, first {out['bad_gram_points'][:6]}")
     if out.get('oeis_A114856'):
         print(f"OEIS A114856: {out['oeis_A114856']}")

@@ -835,9 +835,10 @@
  ],
  "dips": {
   "searched": 5026,
-  "pairs": []
+  "pairs": [],
+  "min_abs_Z_grid": 2.5437053296277026e-05
  },
- "seconds": 419.4,
+ "seconds": 379.0,
  "closest_pairs": [
   [
    6709,
@@ -1706,5 +1707,14 @@
  "oeis_A114856": {
   "terms_in_range": 824,
   "match": true
+ },
+ "turing": {
+  "m": 9999,
+  "g_m": 9878.05645275056,
+  "zeros_found_below": 10000,
+  "blocks_used": 2,
+  "brent_K": 1.252,
+  "min_abs_Z_at_block_ends": 0.3064238604175009,
+  "exact": true
  }
 }
