@@ -35,3 +35,4 @@ Older rows: [ledger-1.md](ledger-1.md), [ledger-2.md](ledger-2.md), [ledger-3.md
 - 2026-12-07: A332718 marked reviewed by Michel Marcus (rev #11), no questions. Waits on final approval.
 - 2026-12-07: A332718 published by Michael De Vlieger (rev #12, 34 terms). A399346 comment cut to one line per Sean A. Irvine, reply posted, re-proposed (rev #44). One slot is open.
 - 2026-12-08: A402754 (distinct running times of halting n-state machines: 1, 6, 21, 79, 1207) published by Sean A. Irvine (rev #9). Two slots open.
+- 2026-12-10: Novelty check of the triangular antiferromagnet closed form: published by Jiang and Hou, arXiv:2611.00154 (Nov 2026), Eqs. (8)-(10), same proof route. Downgraded to reproduced. The Wendt determinant (A096964) / A048954 link and the divisibility bound are not in it or any source found; those stay candidate. Blakeley-Millane 2006 (CPC 174:198) unread.

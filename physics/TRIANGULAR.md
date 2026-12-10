@@ -1,6 +1,6 @@
 # Triangular antiferromagnet ground states on the n x n torus
 
-Status: candidate. The closed form has a complete written proof. Its two ingredients turn out to be Wendt's binomial circulant determinant, classical from work on Fermat's Last Theorem. So the 2n+1 divisibility is most likely a corollary of known Wendt results (Fee and Granville 1991; Ford and Jha 1993). The candidate new part is the bridge itself: frustrated-magnet ground states are counted by Wendt determinants.
+Status (2026-12-10): closed form reproduced, not new. Jiang and Hou, arXiv:2611.00154 (v2, 23 Nov 2026), give the same count in Eqs. (8)-(10) and Prop. 2 (G0 = Dtot - |Delta(1,1)|, with Delta the same product over roots of unity) and prove it by the same four-determinant, cycle-sign argument; their exact counts include 42 and 2620800. They do not mention Wendt's determinant, circulants or OEIS. What is still a candidate: the identification with Wendt's determinant (A096964) and A048954, and the divisibility bound that follows from it. Not yet read: Blakeley and Millane, Comput. Phys. Commun. 174 (2006) 198, and the Fee-Granville and Ford-Jha full texts.
 
 **The bridge.** (-1)^n P(1, 1) is OEIS A096964 (Wendt's determinant). For odd n, P(-1, 1) is OEIS A048954 (the binomial circulant determinant); for even n, A048954 equals P(1, 1) instead. So for odd n:
 
