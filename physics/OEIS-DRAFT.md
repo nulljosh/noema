@@ -1,6 +1,6 @@
 # OEIS draft: triangular antiferromagnet ground states
 
-Not submitted. Joshua got the summary in chat on 2026-12-07 and does not want to read the draft, so do not send him back to it. It goes in after the A332717 b-file, once a slot opens.
+Not submitted. Joshua got the summary in chat on 2026-12-07 and does not want to read the draft, so do not send him back to it. It goes in after the A332717 b-file, once a slot opens. Citations fixed 2026-12-10: the closed form is Jiang and Hou's (arXiv:2611.00154), so the entry credits them for it and keeps only the divisibility bound and the Wendt / A048954 link as ours.
 
 ## Ready to paste (internal format, `edit?seq=A999999999&internal=1`)
 
@@ -8,9 +8,10 @@ Not submitted. Joshua got the summary in chat on 2026-12-07 and does not want to
     %N Number of 2-colorings of the vertices of the n X n triangular lattice on a torus with no monochromatic triangle.
     %C Number of ground states of the antiferromagnetic Ising model on the n X n triangular lattice with periodic boundary conditions. Vertex (r, c) is joined to (r, c+1), (r+1, c) and (r+1, c-1), indices mod n.
     %C If p = 2n+1 is prime, then p^(ceiling(n/2)-1) divides a(n) (proof in the Trommel link).
-    %H Joshua Trommel, <a href="https://github.com/nulljosh/noema/blob/main/physics/TRIANGULAR.md">Proof of the formula</a> and <a href="https://github.com/nulljosh/noema/blob/main/physics/ising.py">Python program</a>.
+    %H Weiqi Jiang and Pengcheng Hou, <a href="https://arxiv.org/abs/2611.00154">Weak-coupling selection and finite-torus entropy in the triangular Ising antiferromagnet</a>, arXiv:2611.00154 [cond-mat.stat-mech], 2026. Proves the product formula.
+    %H Joshua Trommel, <a href="https://github.com/nulljosh/noema/blob/main/physics/TRIANGULAR.md">Notes, the Wendt determinant link and the divisibility proof</a> and <a href="https://github.com/nulljosh/noema/blob/main/physics/ising.py">Python program</a>.
     %H M. J. Krawczyk, <a href="https://arxiv.org/abs/1004.1070">Topology of space of periodic ground states in antiferromagnetic Ising and Potts models in selected spatial structures</a>, arXiv:1004.1070 [cond-mat.stat-mech], 2010. Gives a(5) and a(6).
-    %F a(n) = ((-1)^n*P(1,1) + 3*P(-1,1))/2, where P(s,t) is the product of 1+x+y over all x, y with x^n = s and y^n = t.
+    %F a(n) = ((-1)^n*P(1,1) + 3*P(-1,1))/2, where P(s,t) is the product of 1+x+y over all x, y with x^n = s and y^n = t (Jiang and Hou).
     %F Limit_{n->oo} log(a(n))/n^2 = A244996.
     %F For odd n, a(n) = (A096964(n) + 3*A048954(n))/2.
     %o (Python)
@@ -40,7 +41,7 @@ OEIS search 2026-12-07: no match for 6,42,42,3630,263640 or for either shorter r
 
 **Pattern in the terms (the lower bound is now proved in `TRIANGULAR.md`; the exact power is observed only).** The terms factor smoothly, with large powers of 2n+1: 11^2 | a(5), 13^3 | a(6), 17^3 | a(8), 19^4 | a(9), 23^5 | a(11), 29^6 | a(14), 31^7 | a(15). For odd n with 2n+1 prime (n = 3, 5, 9, 11, 15), the exact power of 2n+1 dividing a(n) is (n-1)/2 in every case. A product formula over roots of unity, as in Kasteleyn's dimer counts, would likely explain it.
 
-**Formula.** a(n) = ((-1)^n P(1,1) + 3 P(-1,1))/2, where P(s,t) is the product of (1+x+y) over x^n = s, y^n = t (proof in noema/physics/TRIANGULAR.md). For odd n, a(n) = (A096964(n) + 3*A048954(n))/2.
+**Formula.** a(n) = ((-1)^n P(1,1) + 3 P(-1,1))/2, where P(s,t) is the product of (1+x+y) over x^n = s, y^n = t (published with proof by Jiang and Hou, arXiv:2611.00154, Eqs. (8)-(10) and Prop. 2; our independent proof is in noema/physics/TRIANGULAR.md). For odd n, a(n) = (A096964(n) + 3*A048954(n))/2.
 
 **Checks.** Two independent programs agree for n = 2..9: a full energy polynomial by row transfer (`ising.py`, `density_of_states(n, triangular=True)`) and a 0/1 transfer over rows with no monochromatic triangle (`no_mono_triangle_count`). Listing all 2^n^2 colorings agrees for n <= 5.
 
@@ -49,3 +50,5 @@ OEIS search 2026-12-07: no match for 6,42,42,3630,263640 or for either shorter r
 **References.** M. J. Krawczyk, "Topology of space of periodic ground states in antiferromagnetic Ising and Potts models in selected spatial structures", Physics Letters A 374 (2010) 2510, arXiv:1004.1070 (the same counts reappear in his "Wandering in the state space", arXiv:1007.4460), gives 3630 and 263640 for the periodic 5x5 and 6x6 triangular lattices, matching a(5) and a(6).
 
 **Literature search (2026-10-26).** No OEIS entry for these terms and no published table found by web search for the exact torus counts. The limit is classical (Wannier 1950, corrected 1973).
+
+**Literature search (2026-12-10).** Jiang and Hou, arXiv:2611.00154 (v2, 23 Nov 2026), publish the closed form and the counts 42 and 2620800; they do not mention Wendt's determinant, circulants, divisibility or OEIS. OEIS still has no match for 6,42,42,3630. Blakeley and Millane, "Exact enumeration of the ground states of a triangular Ising antiferromagnet", Comput. Phys. Commun. 174 (2006) 198-201, is paywalled with no open copy (OpenAlex: closed; publisher page refuses scripts). Jiang and Hou cite it only for boundary-dependent entropy and vortices. Still unread, so it is not cited.
