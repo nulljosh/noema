@@ -51,7 +51,7 @@ Outside the lab: two reports went to the NLM help desk on 2026-10-28, SD-as-SE (
 
 ## Riemann track (2026-12-10)
 
-Joshua's current loop: `/loop until we find something interesting (discovery) or we hit 95% usage`. It works the Riemann track in `math/roadmap.md` in order, one job at a time (three parallel sessions crashed this 8 GB Mac on 2026-12-10). Robin's inequality and Lagarias's criterion are done to 10^7 (both reproduced, ledger rows 2026-12-10). Next: zeta zeros by Riemann-Siegel against Odlyzko's table. The landing was restyled after Joshua Tree on 2026-12-10 and pushed; `./deploy.sh` is blocked in auto mode, so Joshua runs it.
+Joshua's current loop: `/loop until we find something interesting (discovery) or we hit 95% usage`. It works the Riemann track in `math/roadmap.md` in order, one job at a time (three parallel sessions crashed this 8 GB Mac on 2026-12-10). Robin's inequality and Lagarias's criterion are done to 10^7 (both reproduced, ledger rows 2026-12-10). The first 1,000 zeta zeros match Odlyzko's table and the 42 Gram's-law failures match A114856 (`math/zeta.py`). Next: 10,000 zeros including Lehmer's pair, then Turing's method. These checks reproduce published work; a discovery is more likely from PP(182) or new OEIS terms. The landing was restyled after Joshua Tree on 2026-12-10 and pushed; `./deploy.sh` is blocked in auto mode, so Joshua runs it.
 
 ## Restart prompts
 

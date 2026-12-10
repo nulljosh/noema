@@ -15,8 +15,10 @@ Finite checks of statements equivalent to RH, each reproduced against a publishe
 - [x] Robin's inequality, every n to 10^7 (`robin.py`): holds past 5040, 27 exceptions = A067698, closest 10080 at 0.98582.
 - [x] Lagarias, every n to 10^7 (`lagarias.py`): holds, all 20,000 A057641 b-file terms match, tightest n = 12 at 0.98864.
 - [ ] Robin past 10^7 through superabundant numbers only (Akbary and Friggstad: a least counterexample would be superabundant). Read the paper first, then generate every superabundant number to 10^30 and check each in decimal.
-- [ ] Zeta zeros: Riemann-Siegel Z(t), sign changes for the first 1,000 zeros, compared with Odlyzko's table; count Gram's-law failures. Observed only until Turing's method checks the count.
-- [ ] Lehmer pairs among those zeros, against the published list.
+- [x] Zeta zeros, first 1,000 (`zeta.py`): all match Odlyzko to 5e-10; 42 Gram's-law failures = A114856.
+- [ ] 10,000 zeros, resolving Lehmer's pair near t = 7005 (zeros 6709, 6710) on the same grid or finer.
+- [ ] Turing's method on the 1,000-zero count, so the count becomes rigorous rather than observed.
+- [ ] Lehmer pairs among the first 10,000 zeros, against the published list.
 
 ## Living literature queue
 
