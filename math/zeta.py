@@ -100,11 +100,35 @@ def refine(a, fa, b, fb, tol=1e-10):
     return (a + b) / 2
 
 
+def dip(a, m, b, sign, tol=1e-9):
+    """Golden-section minimum of sign * Z on [a, b] around m. Returns (t, sign * Z(t))."""
+    r = (math.sqrt(5) - 1) / 2
+    c, d = b - r * (b - a), a + r * (b - a)
+    fc, fd = sign * Z(c), sign * Z(d)
+    while b - a > tol:
+        if fc < fd:
+            b, d, fd = d, c, fc
+            c = b - r * (b - a)
+            fc = sign * Z(c)
+        else:
+            a, c, fc = c, d, fd
+            d = a + r * (b - a)
+            fd = sign * Z(d)
+        if min(fc, fd) < 0:
+            break
+    return (c, fc) if fc < fd else (d, fd)
+
+
 def scan(k_zeros, t_end, per_interval=12):
-    """Zeros of Z on (10, t_end] and Z at every Gram point there. Returns zeros, gram list, max |Im|."""
-    zeros, grams, worst_im = [], [], 0.0
+    """Zeros of Z on (10, t_end] and Z at every Gram point there. Returns zeros, gram list, max |Im|, dips.
+
+    A grid step can hold two close zeros (a Lehmer pair) with no sign change at the grid points. Every local
+    minimum of |Z| on the grid with no sign change either side is searched by golden section; if Z crosses
+    there, the two zeros are refined on either side of the dip."""
+    zeros, grams, worst_im, dips = [], [], 0.0, {'searched': 0, 'pairs': []}
     n = -1
     prev_t, prev_z = 10.0, Z(10.0)
+    back = None  # the grid point before prev
     while True:
         g = gram_point(n)
         if g <= prev_t:
@@ -119,12 +143,25 @@ def scan(k_zeros, t_end, per_interval=12):
             z = zc.real
             if (z > 0) != (prev_z > 0):
                 zeros.append(refine(prev_t, prev_z, t, z))
+            elif back and (back[1] > 0) == (prev_z > 0) and abs(prev_z) < abs(back[1]) and abs(prev_z) < abs(z):
+                dips['searched'] += 1
+                sign = 1 if prev_z > 0 else -1
+                tm, fm = dip(back[0], prev_t, t, sign)
+                if fm < 0:
+                    lo = refine(back[0], back[1], tm, sign * fm)
+                    hi = refine(tm, sign * fm, t, z)
+                    ins = len(zeros)
+                    while ins and zeros[ins - 1] > lo:  # the dip may span the previous step
+                        ins -= 1
+                    zeros[ins:ins] = [lo, hi]
+                    dips['pairs'].append([round(lo, 9), round(hi, 9)])
+            back = (prev_t, prev_z)
             prev_t, prev_z = t, z
         if g == t_end:
             break
         grams.append((n, g, prev_z))
         n += 1
-    return zeros, grams, worst_im
+    return zeros, grams, worst_im, dips
 
 
 def gram_failures_from_zeros(grams, zeros):
@@ -142,12 +179,12 @@ def study(k=1000, odlyzko=None, bfile=None):
     t0 = time.time()
     ref = [float(x) for x in open(odlyzko).read().split()][:k] if odlyzko else None
     t_end = (ref[-1] + 0.5) if ref else 1420.0
-    zeros, grams, worst_im = scan(k, t_end)
+    zeros, grams, worst_im, dips = scan(k, t_end)
     t1 = time.time()
     bad = [n for n, _, z in grams if (z > 0) == (n % 2 == 1)]  # (-1)^n Z(g_n) < 0
     out = {'zeros_found': len(zeros), 't_end': t_end, 'max_imag_of_Z': worst_im,
            'gram_points': len(grams), 'gram_range': [grams[0][0], grams[-1][0]],
-           'bad_gram_points': bad, 'seconds': round(t1 - t0, 1)}
+           'bad_gram_points': bad, 'dips': dips, 'seconds': round(t1 - t0, 1)}
     gaps = [(zeros[i + 1] - zeros[i]) * math.log(zeros[i] / TWO_PI) / TWO_PI for i in range(len(zeros) - 1)]
     order = sorted(range(len(gaps)), key=gaps.__getitem__)[:5]
     out['closest_pairs'] = [[i + 1, round(zeros[i], 6), round(zeros[i + 1], 6), round(gaps[i], 4)] for i in order]
@@ -180,6 +217,7 @@ def main(argv):
     print(f"Gram points g_{out['gram_range'][0]}..g_{out['gram_range'][1]}: {len(out['bad_gram_points'])} bad, first {out['bad_gram_points'][:6]}")
     if out.get('oeis_A114856'):
         print(f"OEIS A114856: {out['oeis_A114856']}")
+    print(f"dips searched: {out['dips']['searched']}, pairs inside one grid step: {out['dips']['pairs']}")
     print(f"closest normalized pairs: {out['closest_pairs']}")
 
 

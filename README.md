@@ -12,7 +12,7 @@ Ten are live. Each is plain Python with the standard library, except biology, wh
 
 | Lane | What it studies |
 |---|---|
-| [math](math) | Collatz first descent, Goldbach, tiny SAT formulas, three Lean lemmas, the residue tree |
+| [math](math) | Collatz first descent, Goldbach, tiny SAT formulas, three Lean lemmas, the residue tree, and finite checks of the Riemann hypothesis (Robin, Lagarias, zeta zeros) |
 | [cs](cs) | Busy Beaver, the Placid Platypus sequence, and three other integer sequences past where OEIS stops |
 | [physics](physics) | Exact 2D Ising energy counts on wrapped grids, checked against Kaufman's formula |
 | [chemistry](chemistry) | Alkane isomer counts to 100 carbons, checked against OEIS A000602 |

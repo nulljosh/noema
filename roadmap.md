@@ -31,7 +31,7 @@ Every STEM field is welcome. A field gets a folder only when a tick starts its f
 
 | Field | Status | First study (reproduce first) | Check against |
 |---|---|---|---|
-| Math | live (`math/`) | Collatz residue tree, Lean first-descent lemmas | OEIS A076227 |
+| Math | live (`math/`) | Collatz residue tree, Lean first-descent lemmas, Riemann track (Robin, Lagarias, zeta zeros) | OEIS A076227, A067698, A057641, A114856, Odlyzko |
 | Computer science | live (`cs/`) | Busy Beaver through 4 states | Rado, Brady, bbchallenge |
 | Biology | live (`biology/`) | HBB substitutions, held-out ClinVar benchmark | UniProt, ClinVar |
 | Physics | live (`physics/`) | Exact 2D Ising partition function on small periodic lattices | known exact values, Onsager limit |
@@ -69,7 +69,7 @@ Each tick adds the sharpest next question its result raised. Prune anything that
 
 ## Not doing
 
-Riemann stays literature-only. No structure prediction, model training, autonomous experiments or instrument control. No universal claim from a finite check.
+No attempt at a proof of the Riemann hypothesis: the Riemann track (`math/roadmap.md`) only reproduces finite checks of statements equivalent to it. No structure prediction, model training, autonomous experiments or instrument control. No universal claim from a finite check.
 
 ## Ingested 2026-10-30
 - [ ] Was the ClinicalTrials.gov lost-minus-sign note dealt with? Not yet: the PRS Results Team replied (case CAS-1718369, tracking 019948000036024) that it is under review and they will get back. Wait for their answer. (screenshot: notes/attachments/2026-10-30/noema-2.png)

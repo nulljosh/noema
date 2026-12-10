@@ -9,4 +9,7 @@ One lab for all of STEM. Live lanes: `math/`, `cs/`, `physics/`, `chemistry/`, `
 
 ## The loop
 
+This iMac has 8 GB and a Fusion drive. Run one compute job at a time under `nice -n 20`, check `memory_pressure` first, and never alongside Godot renders, Chrome automation or a second heavy session (the Mac froze twice on 2026-12-10).
+
+
 The live `/loop` is documented in `docs/LOOP-HANDOFF.md`: what it is, where things stand, what is next, and the restart prompt. Every tick follows its protocol and discovery gate and logs a row in `ledger.md`.

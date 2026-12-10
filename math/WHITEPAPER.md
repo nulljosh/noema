@@ -142,3 +142,22 @@ Lean 4.35.0 now also checks the exact eight-step first-descent lemmas for 32k+11
 The four remaining classes modulo 32 were split modulo 64 symbolically, before any numeric comparison. None of the eight classes (7, 39, 15, 47, 27, 59, 31, 63) resolves. Each runs 10 to 12 forced steps, then reaches coefficient 81, 243 or 729, where the next parity depends on k and the value is still above the start.
 
 `python3 descent.py tree` repeats that split for every class up to 2^20. A class closes when its forced affine prefix falls below the start for every member, excluding starts 0 and 1. The open counts for m = 1 to 20 are 1, 1, 2, 3, 4, 8, 13, 19, 38, 64, 128, 226, 367, 734, 1,295, 2,114, 4,228, 7,495, 14,990 and 27,328. They match OEIS A076227 term for term. A second check runs ordinary first descent on sampled members of every closed class through 2^12, and none descends later than its class predicts. This reproduces a known sequence; it is a correctness check of the engine, not a new result. Open classes are not counterexamples.
+
+## Cycle 5: the Riemann track (December 10, 2026)
+
+The Riemann hypothesis has many equivalent forms that can be checked one case at a time. None of these checks can prove it. Each can only fail to find a counterexample, and each run here first reproduces a published result before it is trusted.
+
+**Robin's inequality.** For n > 5040, RH holds exactly when sigma(n) < e^gamma n ln ln n for every such n (Robin 1984). `robin.py` checks every n up to 10^7. It holds for each one. The 27 failures at or below 5040 are the 27 terms of OEIS A067698. The closest approach past 5040 is n = 10080 at 0.98582 of the bound. Verdicts near the line are re-decided in 50-digit decimal.
+
+**Lagarias's criterion.** RH holds exactly when sigma(n) <= H_n + exp(H_n) ln H_n for every n (Lagarias 2002). `lagarias.py` checks every n up to 10^7. It holds strictly, and the integer gap matches all 20,000 terms of the A057641 b-file. Past 5040 this adds nothing to the Robin check, so it serves as a second, independent check of the same range.
+
+**Zeros on the critical line.** `zeta.py` computes zeta(1/2 + it) from scratch by Euler-Maclaurin, the Riemann-Siegel theta by its asymptotic series, and finds zeros as sign changes of the real function Z(t) on 12 points per Gram interval. Two zeros can sit closer than one grid step, so every dip in |Z| with no sign change on either side is searched by golden section.
+
+| Zeros | Time | Largest difference from Odlyzko | Gram's law failures | Pairs inside one grid step |
+| ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 3 s | 5.1e-10 | 42 = A114856 | 0 |
+| 10,000 | 192 s | 2.9e-9 | 824 = A114856 | 3 |
+
+At 10,000 zeros the plain sign-change scan would have missed six zeros, in three pairs near t = 5229.2, 7005.1 and 7712.8. The dip search finds all three. The pair near 7005 is Lehmer's pair from 1956, zeros 6709 and 6710, at 0.042 of the mean spacing. Gram failures are also read a second way, from Odlyzko's zeros alone, and the two lists agree.
+
+**Limits.** A sign-change scan shows zeros that exist; it does not prove there are no others. Turing's method turns the count into a rigorous one and is the next study. Billions of zeros are already verified (Gourdon 2004; Platt and Trudgian 2021), so every result here is a reproduction.
