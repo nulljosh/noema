@@ -18,7 +18,7 @@ Finite checks of statements equivalent to RH, each reproduced against a publishe
 - [x] Zeta zeros, first 1,000 (`zeta.py`): all match Odlyzko to 5e-10; 42 Gram's-law failures = A114856.
 - [x] 10,000 zeros (`zeta.py 10000 zeros1 b114856.txt`, 419 s): all match Odlyzko to 3e-9, 824 Gram failures = A114856. Lehmer's pair 6709/6710 (0.042 of the mean spacing) is caught by ordinary sign changes on the 12-per-Gram grid; the dip search found no hidden pair. (A first run reported three hidden pairs; that came from a grid bug, fixed the same day.)
 - [x] Turing's method (Brent 1979, Theorem 3.2, read from the scanned paper): Rosser's rule on the Gram blocks just past the range bounds N(g_m) above, the sign changes bound it below, so the 1,000- and 10,000-zero counts are exact and every zero there is on the line and simple.
-- [ ] Interval arithmetic for Z at the grid points, so the signs the count rests on are bounded, not estimated (today: smallest |Z| used 4.5e-5 against an estimated float error of 1e-11 at 1,000 zeros).
+- [x] Bounded error for Z (`z_error_bound`): a worst-case forward error analysis (main sum, summation, Euler-Maclaurin remainder by Rubinstein's bound, tail, theta rotation), assuming libm is within 2 ulp. Every sign the counts rest on clears it: by 2.6e5x at 1,000 zeros and 3.9e3x at 10,000 (bound 1.8e-8 at t = 9878). True interval arithmetic would drop the libm assumption.
 - [ ] Lehmer pairs among the first 10,000 zeros, against the published list.
 
 ## P vs NP track (added 2026-12-10)

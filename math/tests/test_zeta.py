@@ -37,6 +37,12 @@ class ZetaTests(unittest.TestCase):
         self.assertTrue(tu['exact'])
         self.assertEqual(tu['zeros_found_below'], tu['m'] + 1)
 
+    def test_error_bound_covers_observed_error(self):
+        from zeta import z_error_bound
+        for t in (100.3, 1000.7, 5000.1):
+            self.assertGreater(z_error_bound(t), abs(z_complex(t).imag))
+            self.assertLess(z_error_bound(t), 1e-7)
+
     def test_z_is_real(self):
         self.assertLess(abs(z_complex(1000.0).imag), 1e-10)
         self.assertGreater(Z(17.8455995404), 0)

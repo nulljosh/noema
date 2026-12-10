@@ -54,9 +54,10 @@
  "dips": {
   "searched": 479,
   "pairs": [],
-  "min_abs_Z_grid": 4.45876418455287e-05
+  "min_abs_Z_grid": 4.45876418455287e-05,
+  "cert_ratio": 260466.38461246408
  },
- "seconds": 6.1,
+ "seconds": 5.7,
  "closest_pairs": [
   [
    922,
@@ -151,6 +152,7 @@
   "blocks_used": 1,
   "brent_K": 0.902,
   "min_abs_Z_at_block_ends": 0.9696551248933954,
+  "cert_ratio": 3283924.4651275813,
   "exact": true
  }
 }

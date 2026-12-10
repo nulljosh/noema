@@ -59,6 +59,28 @@ def zeta_half(t):
     return total
 
 
+U = 2.0 ** -53  # unit roundoff
+B22_F = (854513 / 138) / math.factorial(22)
+
+
+def z_error_bound(t):
+    """A worst-case bound on |computed Z(t) - Z(t)|, assuming libm log, exp, sin and cos are within 2 ulp.
+
+    Main sum, N - 1 terms: each argument t ln n carries at most 3u t ln N, each term 6u more, and recursive
+    summation adds N u times the sum of |terms| (at most 2 sqrt N). Euler-Maclaurin remainder after ten
+    Bernoulli terms: |s + 21| / 21.5 times the first omitted term (Rubinstein's bound). The tail terms and the
+    rotation by e^{i theta} are bounded loosely; every piece is rounded up."""
+    n_terms = int(t / 2) + 20
+    s_abs = 2 * math.sqrt(n_terms)
+    ln_n = math.log(n_terms)
+    main = 2 * (s_abs * (3 * U * t * ln_n + 6 * U) + n_terms * U * s_abs)
+    log_rem = math.log(B22_F) + sum(math.log(math.hypot(0.5 + j, t)) for j in range(21)) - 21.5 * ln_n
+    em = 2 * math.hypot(21.5, t) / 21.5 * math.exp(log_rem)
+    tail = 100 * U * t * ln_n * (1 + n_terms / t + 10) / math.sqrt(n_terms)
+    rot = (s_abs + 2) * (20 * U * abs(theta(t)) + t ** -11 + 4 * U)
+    return main + em + tail + rot
+
+
 def z_complex(t):
     return complex(math.cos(theta(t)), math.sin(theta(t))) * zeta_half(t)
 
@@ -128,7 +150,8 @@ def scan(k_zeros, t_end, per_interval=12, t_start=10.0):
     minimum of |Z| on the grid with no sign change either side is searched by golden section; if Z crosses
     there, the two zeros are refined on either side of the dip."""
     # min_abs_Z_grid: every sign the count rests on is read at a grid point, so this is the margin over float error
-    zeros, grams, worst_im, dips = [], [], 0.0, {'searched': 0, 'pairs': [], 'min_abs_Z_grid': math.inf}
+    # cert_ratio: min over every sign the zero count rests on of |Z| / z_error_bound; above 1 the sign is certain
+    zeros, grams, worst_im, dips = [], [], 0.0, {'searched': 0, 'pairs': [], 'min_abs_Z_grid': math.inf, 'cert_ratio': math.inf}
     n = -1
     prev_t, prev_z = t_start, Z(t_start)
     back = None  # the grid point before prev
@@ -148,6 +171,7 @@ def scan(k_zeros, t_end, per_interval=12, t_start=10.0):
             z = zc.real
             if (z > 0) != (prev_z > 0):
                 zeros.append(refine(prev_t, prev_z, t, z))
+                dips['cert_ratio'] = min(dips['cert_ratio'], abs(prev_z) / z_error_bound(prev_t), abs(z) / z_error_bound(t))
             elif back and abs(prev_z) < abs(back[1]) and abs(prev_z) < abs(z):
                 dips['searched'] += 1
                 sign = 1 if prev_z > 0 else -1
@@ -155,6 +179,7 @@ def scan(k_zeros, t_end, per_interval=12, t_start=10.0):
                 a, fa = back if (back[1] > 0) == (prev_z > 0) else (prev_t, prev_z)
                 tm, fm = dip(a, prev_t, t, sign)
                 if fm < 0:
+                    dips['cert_ratio'] = min(dips['cert_ratio'], abs(fm) / z_error_bound(tm), abs(fa) / z_error_bound(a), abs(z) / z_error_bound(t))
                     lo = refine(a, fa, tm, sign * fm)
                     hi = refine(tm, sign * fm, t, z)
                     ins = len(zeros)
@@ -196,7 +221,7 @@ def turing(zeros, grams, t_end, extra=40):
     and simple. Floating-point Z is trusted at the margin reported as min_abs_Z_at_block_ends."""
     good = [(n, g, z) for n, g, z in grams if (z > 0) == (n % 2 == 0) and g < t_end]
     m0, g0, z0 = good[-1]
-    tail_zeros, tail_grams, _, _ = scan(0, gram_point(m0 + extra), t_start=g0)
+    tail_zeros, tail_grams, _, tail_dips = scan(0, gram_point(m0 + extra), t_start=g0)
     all_zeros = [z for z in zeros if z < g0] + tail_zeros
     tail_good = [(m0, g0, z0)] + [(n, g, z) for n, g, z in tail_grams if (z > 0) == (n % 2 == 0)]
     # start the chain at the first good Gram point above every zero of the main scan, so the count covers them all
@@ -205,16 +230,18 @@ def turing(zeros, grams, t_end, extra=40):
     below = sum(1 for z in all_zeros if z < gm)
     ends = tail_good[start:]
     used, need, margin = 0, None, abs(zm)
+    cert = min(tail_dips['cert_ratio'], abs(zm) / z_error_bound(gm))
     for (a, ga, _), (b, gb, zb) in zip(ends, ends[1:]):
         if sum(1 for z in tail_zeros if ga < z < gb) < b - a:
             break  # Rosser's rule fails; the chain is broken
         used += 1
         margin = min(margin, abs(zb))
+        cert = min(cert, abs(zb) / z_error_bound(gb))
         if used >= brent_k(gb):
             need = brent_k(gb)
             break
     return {'m': m, 'g_m': gm, 'zeros_found_below': below, 'blocks_used': used,
-            'brent_K': None if need is None else round(need, 3), 'min_abs_Z_at_block_ends': margin,
+            'brent_K': None if need is None else round(need, 3), 'min_abs_Z_at_block_ends': margin, 'cert_ratio': cert,
             'exact': need is not None and below == m + 1}
 
 
@@ -260,6 +287,8 @@ def main(argv):
         print(f"vs Odlyzko: {out['odlyzko']}")
         print(f"bad Gram points agree with Odlyzko-derived list: {out['bad_lists_agree']}")
     tu = out['turing']
+    cert = min(out['dips']['cert_ratio'], out['turing']['cert_ratio'])
+    print(f"signs certified: {cert > 1} (smallest |Z| / error bound = {cert:.3g}; bound at t_end {z_error_bound(out['t_end']):.2g})")
     print(f"smallest |Z| at a grid point: {out['dips']['min_abs_Z_grid']:.3g} (float error about {out['max_imag_of_Z']:.0e})")
     print(f"Turing (Brent): N(g_{tu['m']}) = {tu['zeros_found_below']} exact: {tu['exact']} "
           f"(blocks {tu['blocks_used']}, K {tu['brent_K']}, min |Z| {tu['min_abs_Z_at_block_ends']:.3g})")
