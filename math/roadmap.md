@@ -6,7 +6,17 @@
 - [ ] Measure prime gaps on disjoint intervals with checked endpoints.
 - [ ] Review a specific complexity technique against its computation model and barriers.
 
-Raise one study's scope at a time. Riemann remains literature-only until prerequisites and a rigorous verification method are specified.
+Raise one study's scope at a time.
+
+## Riemann track (started 2026-12-10)
+
+Finite checks of statements equivalent to RH, each reproduced against a published source first. None of them can prove RH; they can only fail to find a counterexample.
+
+- [x] Robin's inequality, every n to 10^7 (`robin.py`): holds past 5040, 27 exceptions = A067698, closest 10080 at 0.98582.
+- [ ] Lagarias: sigma(n) <= H_n + exp(H_n) ln H_n for every n to 10^7, smallest margin and where, decimal recheck.
+- [ ] Robin past 10^7 through superabundant numbers only (Akbary and Friggstad: a least counterexample would be superabundant). Read the paper first, then generate every superabundant number to 10^30 and check each in decimal.
+- [ ] Zeta zeros: Riemann-Siegel Z(t), sign changes for the first 1,000 zeros, compared with Odlyzko's table; count Gram's-law failures. Observed only until Turing's method checks the count.
+- [ ] Lehmer pairs among those zeros, against the published list.
 
 ## Living literature queue
 
