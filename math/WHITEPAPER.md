@@ -149,6 +149,8 @@ The Riemann hypothesis has many equivalent forms that can be checked one case at
 
 **Robin's inequality.** For n > 5040, RH holds exactly when sigma(n) < e^gamma n ln ln n for every such n (Robin 1984). `robin.py` checks every n up to 10^7. It holds for each one. The 27 failures at or below 5040 are the 27 terms of OEIS A067698. The closest approach past 5040 is n = 10080 at 0.98582 of the bound. Verdicts near the line are re-decided in 50-digit decimal.
 
+**Robin past 10^7.** Akbary and Friggstad (2009) showed that if Robin's inequality ever fails past 5040, the first failure is a superabundant number: one whose sigma(n)/n beats every smaller number. `superabundant.py` builds every candidate up to 10^30 exactly (numbers whose prime exponents never increase), keeps the 191 records, and finds them identical to OEIS A004394. All 172 past 5040 satisfy the inequality in 60-digit decimal, so every n from 5041 to 10^30 does. Larger ranges were checked long ago through colossally abundant numbers (Briggs 2006).
+
 **Lagarias's criterion.** RH holds exactly when sigma(n) <= H_n + exp(H_n) ln H_n for every n (Lagarias 2002). `lagarias.py` checks every n up to 10^7. It holds strictly, and the integer gap matches all 20,000 terms of the A057641 b-file. Past 5040 this adds nothing to the Robin check, so it serves as a second, independent check of the same range.
 
 **Zeros on the critical line.** `zeta.py` computes zeta(1/2 + it) from scratch by Euler-Maclaurin, the Riemann-Siegel theta by its asymptotic series, and finds zeros as sign changes of the real function Z(t) on 12 evenly spaced points per Gram interval. Two zeros can sit closer than one grid step, so dips in |Z| with no sign change are also searched by golden section.
@@ -166,4 +168,4 @@ The closest pair is Lehmer's pair from 1956, zeros 6709 and 6710 near t = 7005.0
 
 **Bounded error.** The signs of Z behind these counts are read in floating point, so `z_error_bound` gives a worst-case limit on the error at each point: the rounding in the main sum and its summation, the Euler-Maclaurin remainder (Rubinstein's bound), the tail terms and the theta rotation. At t = 9878 the limit is 1.8e-8; the observed error is about 1e-10. Every sign the counts rest on clears its limit, the closest by a factor of 3,860. The one assumption left is that the system's log, exp, sin and cos are within 2 ulp; interval arithmetic would remove it. The dip search is a heuristic and is no longer load-bearing.
 
-**Next.** Robin's inequality past 10^7 through superabundant numbers only, then a P vs NP track built the same way (`roadmap.md`). Every step stays a reproduction until something here goes beyond the published record.
+**Next.** Lehmer pairs among the first 10,000 zeros against the published list, then the P vs NP track built the same way (`roadmap.md`). Every step stays a reproduction until something here goes beyond the published record.

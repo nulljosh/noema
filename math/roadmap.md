@@ -14,7 +14,7 @@ Finite checks of statements equivalent to RH, each reproduced against a publishe
 
 - [x] Robin's inequality, every n to 10^7 (`robin.py`): holds past 5040, 27 exceptions = A067698, closest 10080 at 0.98582.
 - [x] Lagarias, every n to 10^7 (`lagarias.py`): holds, all 20,000 A057641 b-file terms match, tightest n = 12 at 0.98864.
-- [ ] Robin past 10^7 through superabundant numbers only (Akbary and Friggstad: a least counterexample would be superabundant). Read the paper first, then generate every superabundant number to 10^30 and check each in decimal.
+- [x] Robin past 10^7 through superabundant numbers (`superabundant.py 1e30`, 2 s): all 191 superabundant numbers to 10^30 match A004394, and the 172 past 5040 satisfy Robin's inequality in 60-digit decimal, so by Akbary and Friggstad (Th. 3, read via Nazardonyavi and Yakubovich, arXiv:1211.2147) every n in (5040, 10^30] does. Closest past 55440: 3.5e28 at 0.97903.
 - [x] Zeta zeros, first 1,000 (`zeta.py`): all match Odlyzko to 5e-10; 42 Gram's-law failures = A114856.
 - [x] 10,000 zeros (`zeta.py 10000 zeros1 b114856.txt`, 419 s): all match Odlyzko to 3e-9, 824 Gram failures = A114856. Lehmer's pair 6709/6710 (0.042 of the mean spacing) is caught by ordinary sign changes on the 12-per-Gram grid; the dip search found no hidden pair. (A first run reported three hidden pairs; that came from a grid bug, fixed the same day.)
 - [x] Turing's method (Brent 1979, Theorem 3.2, read from the scanned paper): Rosser's rule on the Gram blocks just past the range bounds N(g_m) above, the sign changes bound it below, so the 1,000- and 10,000-zero counts are exact and every zero there is on the line and simple.

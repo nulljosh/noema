@@ -2,7 +2,7 @@
 
 Python 3.9+, standard library only. `mathlab.py` is small SAT, `conjectures.py` is bounded Goldbach, Collatz and twin primes, `descent.py` is first descent and the residue tree. `proofs/` is Lean 4.35.0, no Mathlib.
 
-- Riemann track: `robin.py` (Robin's inequality), `lagarias.py` (Lagarias's criterion), `zeta.py` (zeros of zeta on the critical line, Gram's law, Lehmer pairs). Reference data (Odlyzko zeros1, OEIS b-files) is downloaded to the session scratchpad, not committed.
+- Riemann track: `robin.py` (Robin's inequality), `superabundant.py` (Robin to 10^30 through superabundant numbers), `lagarias.py` (Lagarias's criterion), `zeta.py` (zeros of zeta on the critical line, Gram's law, Lehmer pairs). Reference data (Odlyzko zeros1, OEIS b-files) is downloaded to the session scratchpad, not committed.
 - `tiny.py` is pigeonhole DPLL node counts and prime gaps on disjoint windows.
 - Test: `python3 -m unittest discover -s tests`. Studies: `python3 mathlab.py benchmark`, `python3 descent.py`, `python3 descent.py tree`. Proofs: `cd proofs && lake build` (Lean via `brew install elan-init`).
 - State the domain, bound and rejection rule before computing. Read `docs/RESEARCH.md` before extending a study.
