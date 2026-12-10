@@ -20,6 +20,16 @@ Finite checks of statements equivalent to RH, each reproduced against a publishe
 - [ ] Turing's method on the 1,000-zero count, so the count becomes rigorous rather than observed.
 - [ ] Lehmer pairs among the first 10,000 zeros, against the published list.
 
+## P vs NP track (added 2026-12-10)
+
+P vs NP asks whether every problem whose answer is quick to check is also quick to solve. Like the Riemann track, this only reproduces finite, published facts; none of it can settle the question, and the barriers (relativization, natural proofs, algebrization) say which kinds of argument cannot.
+
+- [ ] Smallest circuits: the exact minimum gate count of every 3- and 4-input Boolean function, against Knuth's TAOCP 4A table (the 4-input distribution).
+- [ ] Shannon's counting argument made exact for n <= 4: how many n-input functions need more than k gates.
+- [ ] Pigeonhole formulas: DPLL and resolution node counts for PHP(n+1, n), showing the exponential growth Haken proved (1985).
+- [ ] Random 3-SAT: satisfiable fraction and DPLL cost against clause ratio for small n, reproducing the threshold near 4.27.
+- [ ] Parity formula size for small n against Khrapchenko's n^2 lower bound.
+
 ## Living literature queue
 
 Last reviewed: October 14, 2026. Update this file after each completed study or source review, not with background automation.
