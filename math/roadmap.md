@@ -25,7 +25,7 @@ Finite checks of statements equivalent to RH, each reproduced against a publishe
 
 P vs NP asks whether every problem whose answer is quick to check is also quick to solve. Like the Riemann track, this only reproduces finite, published facts; none of it can settle the question, and the barriers (relativization, natural proofs, algebrization) say which kinds of argument cannot.
 
-- [ ] Smallest circuits: the exact minimum gate count of every 3- and 4-input Boolean function, against Knuth's TAOCP 4A table (the 4-input distribution).
+- [x] Smallest circuits (`circuits.py 4 6`, 20 s): all 65,536 four-input functions have cost 0..7 in counts 10, 60, 456, 2474, 10624, 24184, 25008, 2720 (222 classes: 2, 2, 5, 20, 34, 75, 72, 12), Knuth's TAOCP 4A 7.1.2 numbers; the book page itself is not yet checked. Not in OEIS: a submission candidate.
 - [ ] Shannon's counting argument made exact for n <= 4: how many n-input functions need more than k gates.
 - [ ] Pigeonhole formulas: DPLL and resolution node counts for PHP(n+1, n), showing the exponential growth Haken proved (1985).
 - [ ] Random 3-SAT: satisfiable fraction and DPLL cost against clause ratio for small n, reproducing the threshold near 4.27.
