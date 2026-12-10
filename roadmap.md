@@ -86,7 +86,7 @@ Riemann stays literature-only. No structure prediction, model training, autonomo
 
 ## State 2026-12-07
 
-- **OEIS:** A332718 (34 terms) was published 2026-12-07. A399346 (rev #44) and the new runtime spectrum A402754 (rev #8) are proposed. One slot is open: the A332717 b-file goes next (all 195 terms rechecked 2026-12-07), then the triangular antiferromagnet sequence (`physics/OEIS-DRAFT.md`).
+- **OEIS:** A332718 (34 terms) was published 2026-12-07. A402754, the runtime spectrum, was published 2026-12-08 (rev #9). A399346 (rev #44) is proposed. Two slots are open: the A332717 b-file goes next (all 195 terms rechecked 2026-12-07), then the triangular antiferromagnet sequence (`physics/OEIS-DRAFT.md`).
 - **Landing:** hero now matches Keyrate and Plank (live result under the buttons, claim chips drifting at three depths), SF on Apple and self-hosted Inter elsewhere, no clipping at phone width. Deployed, plus one small captioned chart per field from each lane's own numbers (`viz.js`). No known gaps left.
 - **Apps:** `macos/` has a `NoemaiOS` target (iOS 17+, same SwiftUI views, 1024 icon, name Noema). Builds and runs in the simulator; no store record or TestFlight build yet. Version is 1.2.0 (build 3) since 2026-12-07, Mac tests pass; not uploaded, and the copy in ~/Applications is still 1.0.0.
 

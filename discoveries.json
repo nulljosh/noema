@@ -53,7 +53,7 @@
    "id": "runtimes",
    "lane": "cs",
    "title": "How many different running times halters have",
-   "plain": "Machines with 1 to 5 states stop after 1, 6, 21, 79 and 1,207 distinct step counts. It was not in OEIS, so we sent it as a new sequence.",
+   "plain": "Machines with 1 to 5 states stop after 1, 6, 21, 79 and 1,207 distinct step counts. It was not in OEIS; it is now A402754, published 2026-12-08.",
    "level": "candidate",
    "date": "2026-10-27",
    "source": "docs/OEIS-runtime-spectrum.md",
